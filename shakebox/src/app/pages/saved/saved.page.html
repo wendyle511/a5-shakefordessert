@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true">
+  <div class="screen screen--wide">
+    <app-page-header title="Saved" subtitle="Recipes you want to bake later." />
+
+    @if (fav.items().length === 0) {
+    <section class="panel panel--empty">
+      <p class="empty__emoji" aria-hidden="true">🫙</p>
+      <h2>Nothing saved yet</h2>
+      <p>Shake the box, then tap Save on any dessert that looks good.</p>
+      <a class="btn btn--primary" routerLink="/shake">Go shake the box</a>
+    </section>
+    } @else {
+    <label class="sr-only" for="saved-search">Search saved recipes</label>
+    <input
+      id="saved-search"
+      class="input input--search"
+      type="search"
+      placeholder="Search by name or ingredient"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+    <p class="count" aria-live="polite">{{ visible().length }} of {{ fav.items().length }} recipes</p>
+    <div class="card-grid">
+      @for (r of visible(); track r.id) {
+      <app-recipe-card [recipe]="r" [saved]="true" (saveToggle)="confirmRemove(r)" />
+      } @empty {
+      <p class="hint">No saved recipe matches that.</p>
+      }
+    </div>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true">
+  <div class="screen screen--wide">
+    <app-page-header title="Shake Box" subtitle="Shake for a sweet recipe to make today." />
+
+    <div class="home" [class.home--revealed]="phase() === 'revealed' && current()">
+      <div class="home__box">
+        <button
+          type="button"
+          class="box"
+          [class.box--shaking]="phase() === 'shaking'"
+          [class.box--open]="phase() === 'revealed'"
+          [disabled]="busy()"
+          aria-label="Mystery dessert box. Activate to get a recipe, or shake your phone."
+          (click)="onBoxTap()"
+        >
+          <span class="box__lid"><span class="box__bow"></span></span>
+          <span class="box__body">
+            @if (phase() === 'revealed') {
+            <span class="box__emoji" aria-hidden="true">{{ boxEmoji() }}</span>
+            } @else {
+            <span class="box__face" aria-hidden="true">
+              <span class="box__eye box__eye--l"></span>
+              <span class="box__eye box__eye--r"></span>
+              <span class="box__cheek box__cheek--l"></span>
+              <span class="box__cheek box__cheek--r"></span>
+              <span class="box__mouth"></span>
+            </span>
+            }
+          </span>
+          <span class="box__tag">{{ tagText() }}</span>
+        </button>
+        <p class="hint">{{ hint() }}</p>
+      </div>
+
+      <div class="home__side">
+        <section class="cravings" aria-labelledby="crave-title">
+          <h2 id="crave-title" class="section-title">What are you craving?</h2>
+          <app-chip-group
+            label="Dessert category"
+            [options]="cravingOptions"
+            [value]="craving()"
+            (changed)="setCraving($event)"
+            [center]="true"
+          />
+        </section>
+
+        @if (error()) {
+        <p class="error error--block" role="alert">{{ error() }}</p>
+        } @if (phase() === 'revealed' && current(); as recipe) {
+        <div id="result">
+          <app-recipe-card [recipe]="recipe" [saved]="fav.isSaved(recipe.id)" (saveToggle)="toggleSave(recipe)" />
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="sr-only" aria-live="polite">{{ announce() }}</div>
+</ion-content>

@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <div class="screen screen--wide">
+    <app-page-header title="Settings" subtitle="Make the box feel just right." />
+
+    <div class="settings-grid">
+      <section class="panel">
+        <h2>Shake</h2>
+        <p class="field-label">How hard do you need to shake?</p>
+        <app-chip-group
+          label="Shake sensitivity"
+          [options]="sensitivityOptions"
+          [value]="s().sensitivity"
+          (changed)="setSensitivity($event)"
+        />
+        <p class="field-label" id="meter-label">Test it: shake until the bar fills</p>
+        <div class="meter" role="meter" aria-labelledby="meter-label" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="level()">
+          <div class="meter__fill" [style.width.%]="level()"></div>
+        </div>
+        <p class="hint hint--left">
+          @if (shake.listening()) { {{ level() >= 100 ? 'That would open the box.' : 'Listening for movement.' }} } @else { Motion sensing
+          isn’t available here. The box still opens with a tap. }
+        </p>
+        <ion-toggle [checked]="s().haptics" (ionChange)="setHaptics($event)">Buzz when the box opens</ion-toggle>
+      </section>
+
+      <section class="panel">
+        <h2>Look</h2>
+        <app-chip-group label="Color theme" [options]="themeOptions" [value]="s().theme" (changed)="setTheme($event)" />
+      </section>
+
+      <section class="panel">
+        <h2>Your data</h2>
+        <p>Saved recipes and settings live only on this device.</p>
+        <button type="button" class="btn btn--danger" (click)="confirmReset()">Reset saved recipes and settings</button>
+      </section>
+    </div>
+  </div>
+</ion-content>
