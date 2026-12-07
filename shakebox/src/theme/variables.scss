@@ -1,0 +1,7 @@
+/* Ionic theme variables.
+   Shake Box sets its own colors in src/global.scss (the "body" and "body.dark" blocks),
+   so this file is intentionally minimal. */
+:root {
+  --ion-safe-area-top: env(safe-area-inset-top);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom);
+}

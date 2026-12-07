@@ -1,0 +1,47 @@
+<article class="recipe">
+  @if (recipe().image) {
+    <div class="recipe__media">
+      <img class="recipe__img" [src]="recipe().image" [alt]="'Photo of ' + recipe().name" loading="lazy" />
+      <span class="recipe__emoji" aria-hidden="true">{{ recipe().emoji }}</span>
+    </div>
+  }
+
+  <div class="recipe__tags">
+    @if (recipe().area) {
+      <span class="tag tag--sky">{{ recipe().area }}</span>
+    }
+    <span class="tag tag--matcha">{{ recipe().category }}</span>
+    <span class="tag tag--butter">{{ recipe().ingredients.length }} ingredients</span>
+  </div>
+
+  <h2 class="recipe__name">{{ recipe().name }}</h2>
+
+  <h3 class="recipe__label">Ingredients</h3>
+  <ul class="recipe__ingredients">
+    @for (item of recipe().ingredients; track $index) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+
+  @if (recipe().steps.length) {
+    <details class="recipe__method">
+      <summary>How to make it</summary>
+      <ol>
+        @for (step of recipe().steps; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </details>
+  }
+
+  <div class="recipe__actions">
+    <button type="button" class="btn btn--berry" [attr.aria-pressed]="saved()" (click)="saveToggle.emit()">
+      <span aria-hidden="true">{{ saved() ? '♥' : '♡' }}</span>
+      {{ saved() ? 'Saved' : 'Save' }}
+    </button>
+    @if (recipe().video) {
+      <a class="btn" [href]="recipe().video" target="_blank" rel="noopener">Watch video</a>
+    }
+    <a class="btn" [href]="recipe().link" target="_blank" rel="noopener">Full recipe</a>
+  </div>
+</article>

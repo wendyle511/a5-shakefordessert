@@ -1,0 +1,7 @@
+{
+  "name": "shakebox",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
